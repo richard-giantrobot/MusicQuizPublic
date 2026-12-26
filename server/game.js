@@ -211,7 +211,8 @@ export class Game {
     const prev = this.q;
     if (!prev || this.phase === 'scores') for (const r of this.ranking()) this.players.get(r.id).prevRank = r.rank; // plek bij de vorige stand: daar begint de volgende
     this.vorige = this.settled && i !== this.qi ? { ...this.stukken(), qi: this.qi } : null;
-    this.qi = i; this.gespeeld = this.husselen ? { qi: i, q: hussel(this.content.questions[i]) } : null; this.screen = null; this.clearQuestion();
+    if (this.gespeeld?.qi !== i) this.gespeeld = this.husselen ? { qi: i, q: hussel(this.content.questions[i]) } : null; // dezelfde vraag opnieuw: de tv heeft deze volgorde al in beeld
+    this.qi = i; this.screen = null; this.clearQuestion();
     if (!prev || prev.round !== this.q.round || prev.game !== this.q.game) return this.go('bumper'); // elk nieuw spel krijgt eerst uitleg
     if (this.q.stake) this.go('stake'); else this.cue();
   }

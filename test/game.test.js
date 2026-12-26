@@ -487,3 +487,11 @@ test('keuzes worden per keer gehusseld, en het goede antwoord schuift mee', () =
   g.toQuestion(i + 1); assert.equal(g.klaarVraag.q.options[plek], echt.options[echt.answer], 'verbeteren achteraf gebruikt de gespeelde volgorde');
   g.reset(); assert.equal(g.q, undefined); g.stopTimers();
 });
+
+test('opnieuw naar dezelfde vraag houdt de volgorde: de tv heeft die al in beeld', () => {
+  const pak = packs.find(p => p.id === '1-vinyl'), i = pak.questions.findIndex(x => x.type === 'choice' && !x.stake), g = new Game([pak], { husselen: true });
+  const volgorde = () => { g.toQuestion(i); return g.q.options.join('|'); }, eerst = volgorde();
+  for (let n = 0; n < 50; n++) assert.equal(volgorde(), eerst);
+  const nieuw = new Set(); for (let n = 0; n < 50; n++) { g.reset(); nieuw.add(volgorde()); }
+  assert.ok(nieuw.size > 1, 'een nieuwe quiz husselt wel opnieuw'); g.stopTimers();
+});
