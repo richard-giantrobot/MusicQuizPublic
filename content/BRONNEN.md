@@ -1,6 +1,6 @@
 # Bronnen bij de vragenpakketten
 
-Nagezocht op 22 december 2026 (pakket 5, 6 en 7 op 23 december, pakket 8 tot en met 12 op 24 december): antwoord, jaartallen en achtergrondverhaal. De liedteksten van Zing door komen van lrclib.net.
+Nagezocht op 22 december 2026 (pakket 5, 6 en 7 op 23 december, pakket 8 tot en met 12 op 24 december, pakket 13 op 25 december): antwoord, jaartallen en achtergrondverhaal. De liedteksten van Zing door komen van lrclib.net.
 
 ## 1-vinyl
 
@@ -499,3 +499,41 @@ Alle nummers staan in de Top 2000 van 2026: https://cms-assets.nporadio.nl/npoRa
 - `12-acteur`: https://en.wikipedia.org/wiki/All_My_Love_(Coldplay_song)
 - `12-hel`: https://en.wikipedia.org/wiki/L%27enfer_(song)
 - `12-stenen`: https://en.wikipedia.org/wiki/Hackney_Diamonds , https://en.wikipedia.org/wiki/Sweet_Sounds_of_Heaven
+
+## 13-moerstaal
+
+- `13-wereldstad`: https://nl.wikipedia.org/wiki/Als_ze_er_niet_is
+- `13-kroeg`: https://nl.wikipedia.org/wiki/Leef_(André_Hazes_jr.) , https://nl.wikipedia.org/wiki/Bartho_Braat
+- `13-stropdas`: https://nl.wikipedia.org/wiki/Sugardaddy_(lied) , https://nl.wikipedia.org/wiki/Roxy_Dekker
+- `13-hand`: https://nl.wikipedia.org/wiki/Pak_maar_m'n_hand , https://lrclib.net
+- `13-zoen`: https://nl.wikipedia.org/wiki/Oya_lélé_(single) , https://lrclib.net
+- `13-bioscoop`: https://nl.wikipedia.org/wiki/Even_aan_mijn_moeder_vragen , https://nl.wikipedia.org/wiki/Bloem_(band) , https://lrclib.net
+- `13-vertrek`: https://nl.wikipedia.org/wiki/Daar_gaat_ze
+- `13-diploma`: https://nl.wikipedia.org/wiki/De_bom_(Doe_Maar)
+- `13-licht`: https://nl.wikipedia.org/wiki/Mia_(lied) , https://nl.wikipedia.org/wiki/Gorki_(band)
+- `13-rondje`: https://nl.wikipedia.org/wiki/Bestel_mar
+- `13-kater`: https://nl.wikipedia.org/wiki/Als_de_morgen_is_gekomen
+- `13-president`: https://nl.wikipedia.org/wiki/Welterusten_mijnheer_de_president
+- `13-dertigton`: https://nl.wikipedia.org/wiki/Met_de_vlam_in_de_pijp , https://lrclib.net
+- `13-naambordje`: https://nl.wikipedia.org/wiki/Goldband , https://nl.wikipedia.org/wiki/Noodgeval_(lied)
+- `13-hippie`: https://nl.wikipedia.org/wiki/Ben_ik_te_min
+- `13-proost`: https://nl.wikipedia.org/wiki/Atje_voor_de_sfeer , https://nl.wikipedia.org/wiki/Ad_fundum_(cantus)
+- `13-j1984`: https://nl.wikipedia.org/wiki/Zwart_wit , https://nl.wikipedia.org/wiki/Als_je_wint , https://nl.wikipedia.org/wiki/Hilversum_III_(lied)
+- `13-j2002`: https://nl.wikipedia.org/wiki/Mooie_dag_(BLØF) , https://nl.wikipedia.org/wiki/Ren_Lenny_ren , Top 2000 van 2026 (Bloed, zweet en tranen)
+- `13-j2021`: https://nl.wikipedia.org/wiki/Hee_joh_Jip , https://nl.wikipedia.org/wiki/Adem_je_in , https://nl.wikipedia.org/wiki/Goud_(Suzan_&_Freek)
+- `13-v1`: https://nl.wikipedia.org/wiki/Voor_haar_(Frans_Halsema) , https://nl.wikipedia.org/wiki/Stiekem_gedanst , https://nl.wikipedia.org/wiki/Zonder_jou_(Paul_de_Leeuw_en_Simone_Kleinsma) , https://nl.wikipedia.org/wiki/Reünie_(Snelle)
+- `13-v2`: https://nl.wikipedia.org/wiki/Prikkebeen_(lied) , https://nl.wikipedia.org/wiki/Alles_geprobeerd , https://nl.wikipedia.org/wiki/Ik_wou_dat_ik_jou_was , https://nl.wikipedia.org/wiki/Het_midden
+- `13-golfplaat`: https://nl.wikipedia.org/wiki/Watermakers , https://nl.wikipedia.org/wiki/Dansen_aan_zee
+- `13-zolder`: https://nl.wikipedia.org/wiki/Spinvis , https://nl.wikipedia.org/wiki/Spinvis_(album)
+- `13-klusjesman`: https://nl.wikipedia.org/wiki/Stef_Bos
+- `13-gravin`: https://nl.wikipedia.org/wiki/Ramses_Shaffy , https://nl.wikipedia.org/wiki/Laat_me
+- `13-klooster`: https://nl.wikipedia.org/wiki/Guus_Meeuwis , https://nl.wikipedia.org/wiki/Dat_komt_door_jou
+- `13-snelweg`: https://nl.wikipedia.org/wiki/Une_belle_histoire
+- `13-arena`: https://nl.wikipedia.org/wiki/Geef_mij_je_angst , https://nl.wikipedia.org/wiki/Guus_Meeuwis
+- `13-auditie`: https://nl.wikipedia.org/wiki/Dat_ik_je_mis
+- `13-musical`: https://nl.wikipedia.org/wiki/Vluchten_kan_niet_meer
+- `13-tafel`: https://nl.wikipedia.org/wiki/Mag_ik_dan_bij_jou
+- `13-romcom`: https://nl.wikipedia.org/wiki/Alles_is_Liefde_(film)
+- `13-touwtje`: https://nl.wikipedia.org/wiki/De_vlieger_(lied) , https://nl.wikipedia.org/wiki/Nico_Haak
+- `13-inspiratie`: https://nl.wikipedia.org/wiki/Dat_heb_jij_gedaan
+- `13-polder`: https://nl.wikipedia.org/wiki/Le_Plat_Pays

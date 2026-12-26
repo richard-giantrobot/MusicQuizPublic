@@ -262,7 +262,7 @@ test('geen nummer of clip komt in twee vragen terug, ook niet in een ander pakke
 });
 
 test('elk pakket zegt voor welke genres en decennia het is', () => {
-  for (const p of packs) assert.equal(p.soort, { '11-negentig': 'alle genres, jaren 90', '12-twintig': 'alle genres, jaren 20' }[p.id] ?? 'alle genres, alle decennia', p.id);
+  for (const p of packs) assert.equal(p.soort, { '11-negentig': 'alle genres, jaren 90', '12-twintig': 'alle genres, jaren 20', '13-moerstaal': 'Nederlandstalig, alle decennia' }[p.id] ?? 'alle genres, alle decennia', p.id);
   assert.equal(soort({ genres: ['metal'], decennia: ['80', '90'] }), 'metal, jaren 80, 90');
   assert.throws(() => soort({ genres: 'alle' }), /decennia/); assert.throws(() => soort({ genres: [], decennia: 'alle' }), /genres/);
 });

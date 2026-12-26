@@ -1,6 +1,6 @@
 # Plaat voor je kop
 
-Een kerst-muziekquiz voor thuis. De tv is het podium, iedereen speelt mee op zijn eigen telefoon en één iemand is quizmaster. Liever allemaal meespelen? Dat kan ook, dan loopt de quiz vanzelf. Een quiz duurt ongeveer een uur en er zitten er twaalf in.
+Een kerst-muziekquiz voor thuis. De tv is het podium, iedereen speelt mee op zijn eigen telefoon en één iemand is quizmaster. Liever allemaal meespelen? Dat kan ook, dan loopt de quiz vanzelf. Een quiz duurt ongeveer een uur en er zitten er dertien in.
 
 ## Zo werkt het
 
