@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { loadPacks, loadAll, packId, check, soort } from '../server/packs.js';
 import { score, matches } from '../server/scoring.js';
-import { Game, era } from '../server/game.js';
+import { Game, era, hussel } from '../server/game.js';
 import { letOp } from '../dev/quiz.js';
 
 const packs = await loadPacks(path.join(import.meta.dirname, '../content/packs')), content = packs.find(p => p.id === 'kerst-2026');
@@ -469,4 +469,29 @@ test('zonder quizmaster wacht de quiz als iedereen weg is, en na een herstart', 
   for (const p of [a, b]) { p.online = false; g.presence(); } tik(600000); assert.deepEqual([g.phase, g.screen], ['reveal', 'pauze']);
   const h = new Game(packs); h.load(JSON.parse(JSON.stringify(g.save()))); assert.deepEqual([h.auto, h.phase, h.screen], [true, 'scores', 'pauze']);
   t.mock.timers.tick(60000); assert.equal(h.phase, 'scores'); h.pause(a.id, false); t.mock.timers.tick(8100); assert.notEqual(h.phase, 'scores'); g.stopTimers(); h.stopTimers();
+});
+
+test('keuzes worden per keer gehusseld, en het goede antwoord schuift mee', () => {
+  const q = packs.find(p => p.id === '1-vinyl').questions.find(x => x.options), goed = q.options[q.answer], plekken = new Set();
+  for (let i = 0; i < 300; i++) { const h = hussel(q); assert.equal(h.options[h.answer], goed); assert.deepEqual([...h.options].sort(), [...q.options].sort()); plekken.add(h.answer); }
+  assert.equal(plekken.size, 4); assert.equal(q.options[q.answer], goed, 'het pakket zelf blijft zoals het is');
+  for (const p of packs) for (const x of p.questions.filter(x => !x.options)) assert.equal(hussel(x), x);
+
+  const g = new Game([packs.find(p => p.id === '1-vinyl')], { husselen: true }), a = g.join('A', 'b0'), b = g.join('B', 'b1');
+  const i = g.content.questions.findIndex(x => x.type === 'choice' && !x.stake), echt = g.content.questions[i];
+  g.toQuestion(i); g.cue(); g.mediaStarted(); g.open();
+  const tv = g.view('tv').q.options, plek = tv.indexOf(echt.options[echt.answer]);
+  assert.deepEqual(g.view('player', a.id).q.options, tv, 'tv en telefoon tonen dezelfde volgorde');
+  g.answer(a.id, plek); g.answer(b.id, (plek + 1) % 4); g.go('locked'); g.next();
+  assert.deepEqual([g.view('tv').q.answer, g.results[a.id].ok, g.results[b.id].ok], [plek, true, false]);
+  g.toQuestion(i + 1); assert.equal(g.klaarVraag.q.options[plek], echt.options[echt.answer], 'verbeteren achteraf gebruikt de gespeelde volgorde');
+  g.reset(); assert.equal(g.q, undefined); g.stopTimers();
+});
+
+test('opnieuw naar dezelfde vraag houdt de volgorde: de tv heeft die al in beeld', () => {
+  const pak = packs.find(p => p.id === '1-vinyl'), i = pak.questions.findIndex(x => x.type === 'choice' && !x.stake), g = new Game([pak], { husselen: true });
+  const volgorde = () => { g.toQuestion(i); return g.q.options.join('|'); }, eerst = volgorde();
+  for (let n = 0; n < 50; n++) assert.equal(volgorde(), eerst);
+  const nieuw = new Set(); for (let n = 0; n < 50; n++) { g.reset(); nieuw.add(volgorde()); }
+  assert.ok(nieuw.size > 1, 'een nieuwe quiz husselt wel opnieuw'); g.stopTimers();
 });

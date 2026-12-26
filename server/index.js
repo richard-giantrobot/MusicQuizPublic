@@ -50,7 +50,7 @@ const TEKENINGEN = false; // getekende koppen ook laten kiezen? In de demo, en a
 const save = path.join(DATA, 'game.json');
 let saving = Promise.resolve();
 const persist = () => { if (DEMO) return; saving = saving.then(async () => { await writeFile(save + '.tmp', JSON.stringify(game.save())); await rename(save + '.tmp', save); }).catch(e => console.warn('Opslaan mislukt:', e.message)); };
-const game = new Game(packs, { onChange: () => { broadcast(); persist(); }, onEvent: ev => sendAll({ t: 'event', ...ev }, ['tv', 'host']) });
+const game = new Game(packs, { husselen: !DEMO, /* de demo tikt op vaste plekken */ onChange: () => { broadcast(); persist(); }, onEvent: ev => sendAll({ t: 'event', ...ev }, ['tv', 'host']) });
 if (!DEMO) try { game.load(JSON.parse(readFileSync(save, 'utf8'))); console.log('Vorige stand geladen:', game.players.size, 'spelers'); } catch {}
 
 // ---- http

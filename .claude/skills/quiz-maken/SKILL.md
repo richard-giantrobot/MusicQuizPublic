@@ -96,7 +96,7 @@ Houd de bronnen meteen bij; achteraf terugzoeken kost dubbel werk.
 - **Taal**: gewoon Nederlands, gekrulde aanhalingstekens (“ ” en ’). Geen vragen die leunen op iemands leed, uiterlijk of afkomst.
 - **Songteksten**: citeer alleen de ene regel die Zing door nodig heeft. De opties staan in de taal van het liedje, zodat je ze kunt meezingen.
 
-Verdeel de goede antwoorden gelijk over de vier posities, zonder patroon.
+Verdeel de goede antwoorden gelijk over de vier posities, zonder patroon. Het spel husselt de opties bij elke keer spelen, dus verwijs in `prompt` of `story` nooit naar een letter of plek.
 
 ## 5. Opslaan
 

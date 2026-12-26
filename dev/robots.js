@@ -52,11 +52,12 @@ function robot({ naam, kop, slim }) {
     if (S.auto && ['lobby', 'podium'].includes(S.phase) && !S.players.find(p => p.id === S.me)?.done) stuur({ t: 'klaar', on: true }); // zonder quizmaster: altijd klaar
     if (S.phase === 'stake' && inzet !== S.qi) { inzet = S.qi; const n = kies([1, 3, 5]); setTimeout(() => stuur({ t: 'stake', value: n }), tussen(1500, 5000) * TEMPO); }
     const q = vragen.get(sleutel(S.q)); if (!q) return;
+    const inBeeld = (q, v) => q.options ? S.q.options.indexOf(q.options[v]) : v; // de server husselt de keuzes
     if (S.phase === 'open') {
       // drukken gaat laat: een mens moet ook een kans krijgen
       if (plan?.qi !== S.qi) { const [a, b] = q.type === 'buzzer' ? [.35, .85] : q.type === 'memory' ? [.2, .85] : [.2, .7]; plan = { qi: S.qi, over: q.seconds * 1000 * tussen(a, b) * TEMPO, goed: Math.random() < slim }; }
       plan.over -= 250;
-      if (plan.over <= 0 && S.myAnswer === null && !S.players.find(p => p.id === S.me)?.out) { stuur({ t: 'answer', value: antwoord(q, plan.goed) }); plan.over = 3000; }
+      if (plan.over <= 0 && S.myAnswer === null && !S.players.find(p => p.id === S.me)?.out) { stuur({ t: 'answer', value: inBeeld(q, antwoord(q, plan.goed)) }); plan.over = 3000; }
     }
     if (S.phase === 'buzzed' && S.buzzed === S.me && sprak !== S.qi) {
       sprak = S.qi; if (S.auto) { const v = plan?.goed ? { artist: q.accept.artist[0], title: q.accept.title[0] } : { artist: 'Van Halen', title: 'Panama' }; return void setTimeout(() => { zeg('typt: ' + v.artist + ', ' + v.title); stuur({ t: 'answer', value: v }); }, 5000 * TEMPO); }

@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomInt } from 'node:crypto';
 import { score, clean, matchBoth, cardsOpen, cardStep } from './scoring.js';
 
 /** Jaartal naar vormgeving. Alles zonder jaar krijgt het eigen gezicht van de show. */
@@ -7,21 +7,29 @@ export const era = y => !y || y >= 2030 ? 'nu' : y < 1960 ? '50' : y < 1970 ? '6
 const LIVE = ['cue', 'lead', 'open', 'buzzed', 'locked', 'reveal', 'weetje', 'scores'];
 const AFTELLEN = 8000, TYPEN = 30000, WEG = 30000; // zonder quizmaster: aftellen in de wachtkamer, tijd om te typen na het drukken, en wachten op wie bij het podium wegvalt
 
+/** Zet de keuzes in een willekeurige volgorde: anders is een patroon in het pakket te raden, en staat het antwoord een volgende keer op dezelfde plek. */
+export function hussel(q, kies = randomInt) {
+  if (!q.options) return q;
+  const l = q.options.map((_, i) => i);
+  for (let i = l.length - 1; i > 0; i--) { const j = kies(i + 1); [l[i], l[j]] = [l[j], l[i]]; }
+  return { ...q, options: l.map(i => q.options[i]), answer: l.indexOf(q.answer) };
+}
+
 /**
  * Spelverloop:
  * lobby > opener > [bumper] > [stake] > cue (media laadt) > lead (fragment) > open > locked > reveal > [weetje] > [scores, alleen aan het eind van een ronde] > ... > podium
  * Zonder quizmaster (auto) zet plan() zelf elke volgende stap, en begint de quiz zodra iedereen op Klaar heeft getikt.
  */
 export class Game {
-  constructor(packs, { onChange = () => {}, onEvent = () => {}, now = Date.now } = {}) {
-    Object.assign(this, { packs, content: packs[0], onChange, onEvent, now });
+  constructor(packs, { onChange = () => {}, onEvent = () => {}, now = Date.now, husselen = false } = {}) {
+    Object.assign(this, { packs, content: packs[0], onChange, onEvent, now, husselen });
     this.players = new Map(); this.auto = false; this.ready = new Set(); this.pausedBy = null;
     this.reset();
   }
 
   reset() {
     this.stopTimers();
-    this.phase = 'lobby'; this.qi = -1; this.screen = null; this.vorige = null; this.ready.clear();
+    this.phase = 'lobby'; this.qi = -1; this.gespeeld = null; this.screen = null; this.vorige = null; this.ready.clear();
     this.clearQuestion();
     this.prune();
     for (const p of this.players.values()) { p.score = 0; p.prevRank = null; }
@@ -113,7 +121,8 @@ export class Game {
     this.changed();
   }
 
-  get q() { return this.content.questions[this.qi]; }
+  /** De vraag zoals hij nu gespeeld wordt, dus met gehusselde keuzes. Na een herstart is er nog geen gespeelde vraag. */
+  get q() { return this.gespeeld?.qi === this.qi ? this.gespeeld.q : this.content.questions[this.qi]; }
   get active() { return [...this.players.values()]; }
 
   // ---- spelers
@@ -202,6 +211,7 @@ export class Game {
     const prev = this.q;
     if (!prev || this.phase === 'scores') for (const r of this.ranking()) this.players.get(r.id).prevRank = r.rank; // plek bij de vorige stand: daar begint de volgende
     this.vorige = this.settled && i !== this.qi ? { ...this.stukken(), qi: this.qi } : null;
+    if (this.gespeeld?.qi !== i) this.gespeeld = this.husselen ? { qi: i, q: hussel(this.content.questions[i]) } : null; // dezelfde vraag opnieuw: de tv heeft deze volgorde al in beeld
     this.qi = i; this.screen = null; this.clearQuestion();
     if (!prev || prev.round !== this.q.round || prev.game !== this.q.game) return this.go('bumper'); // elk nieuw spel krijgt eerst uitleg
     if (this.q.stake) this.go('stake'); else this.cue();
